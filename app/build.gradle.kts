@@ -37,10 +37,10 @@ if (playBuild && (fdroidBuild || alphaBuild)) {
 
 // check for fdroidserver value is set in system env
 val fdroidBuildServer: String? = System.getenv("fdroidserver")
-val isFdroidBuildServer = !fdroidBuildServer.isNullOrEmpty() && fdroidBuildServer != "null"
-val deGoogled = !playBuild || fdroidBuild || isFdroidBuildServer || alphaBuild
-val bundleBuild = taskNames.contains("bundle")
-val shouldSplit = !alphaBuild && !bundleBuild
+val isFdroidBuildServer = false
+val deGoogled = true
+val bundleBuild = false
+val shouldSplit = false
 
 // Pass -PwebsiteDegoogled=true when building the fdroid flavor with our own keys.
 // Official F-Droid builds omit this flag and will be labeled as "fdroid".
@@ -72,10 +72,10 @@ val keystorePropertiesFile = rootProject.file("keystore.properties")
 val keystoreProperties = Properties()
 
 val abiVersionCodes = mapOf(
-    "armeabi-v7a" to 2,
+    // "armeabi-v7a" to 2,
     "arm64-v8a" to 3,
-    "x86" to 8,
-    "x86_64" to 9
+    // "x86" to 8,
+    // "x86_64" to 9
 )
 
 // https://github.com/celzero/rethink-app/issues/1032
@@ -151,14 +151,19 @@ android {
 
     signingConfigs {
         create("config") {
-            keyAlias = keystoreProperties.getProperty("keyAlias", "")
-            keyPassword = keystoreProperties.getProperty("keyPassword", "")
-            storeFile =
-                keystoreProperties.getProperty("storeFile")?.let { file(it) } ?: file("/dev/null")
-            storePassword = keystoreProperties.getProperty("storePassword", "")
-            enableV1Signing = true // required for minSdk 23 (Android 6.0) on full
-            enableV2Signing = true // Android 7.0–8.1
-            enableV3Signing = true // Android 9.0+ (supports v3 verification & key rotation)
+            val storeFilePath = keystoreProperties.getProperty("storeFile")
+            if (storeFilePath != null) {
+                keyAlias = keystoreProperties.getProperty("keyAlias", "")
+                keyPassword = keystoreProperties.getProperty("keyPassword", "")
+                storeFile = file(storeFilePath)
+                storePassword = keystoreProperties.getProperty("storePassword", "")
+            } else {
+                val debug = signingConfigs.getByName("debug")
+                keyAlias = debug.keyAlias
+                keyPassword = debug.keyPassword
+                storeFile = debug.storeFile
+                storePassword = debug.storePassword
+            }
         }
         // archive.is/wlwD8
         create("alpha") {
@@ -227,10 +232,10 @@ android {
             }
             ndk {
                 // Use SYMBOL_TABLE to reduce symbol file size significantly
-                debugSymbolLevel = "SYMBOL_TABLE"
+                debugSymbolLevel = "NONE"
                 // Only process symbols for the most common ABIs to avoid Crashlytics index errors
                 // This reduces the total symbol data Crashlytics needs to process
-                abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86_64"))
+                abiFilters.addAll(listOf("arm64-v8a"))
             }
             if (!deGoogled) {
                 // nativeSymbolUploadEnabled is only available when the crashlytics plugin is applied
@@ -247,15 +252,18 @@ android {
                 }
             }
             // build unsigned when signing keys are unavailable
-            if (isWebsiteDegoogled && !System.getenv("IZZYONDROID_KS_FILE").isNullOrEmpty()) {
-                signingConfig = signingConfigs.getByName("izzyondroid")
-            } else if (!isWebsiteDegoogled && keystorePropertiesFile.exists() && !keystoreProperties.getProperty("storeFile").isNullOrEmpty()) {
-                signingConfig = signingConfigs.getByName("config")
-            }
+            signingConfig = if (isWebsiteDegoogled) {
+                signingConfigs.getByName("izzyondroid")
+                    .takeIf { !System.getenv("IZZYONDROID_KS_FILE").isNullOrEmpty() }
+            } else {
+                signingConfigs.getByName("config")
+                    .takeIf { keystorePropertiesFile.exists() && !keystoreProperties.getProperty("storeFile").isNullOrEmpty() }
+            } ?: signingConfigs.getByName("debug")
             // IzzyOnDroid builds ship as com.celzero.bravedns.izzy
             if (isIzzyBuild) {
                 applicationIdSuffix = ".izzy"
             }
+            signingConfigs.getByName("debug")
         }
         register("leakCanary") {
             matchingFallbacks += listOf("debug")
