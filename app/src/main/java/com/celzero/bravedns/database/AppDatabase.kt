@@ -1612,7 +1612,7 @@ abstract class AppDatabase : RoomDatabase() {
                         execSQL("DELETE FROM SmartDnsEndpoint")
                         execSQL("DELETE FROM TcpProxyEndpoint")
                         execSQL("DELETE FROM DoHEndpoint WHERE id NOT IN (1, 7)")
-                        execSQL("DELETE FROM DNSProxyEndpoint WHERE id NOT IN (2, 3, 5, 6)")
+                        execSQL("DELETE FROM DNSProxyEndpoint")
                     }
             }
 
