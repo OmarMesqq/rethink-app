@@ -222,9 +222,9 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
 
     @SuppressLint("ClickableViewAccessibility")
     private fun initView() {
-        if (isFdroidFlavour()) {
-            b.aboutAppUpdate.visibility = View.GONE
-        }
+//        if (isFdroidFlavour()) {
+//            b.aboutAppUpdate.visibility = View.GONE
+//        }
 
         // Show "α" badge next to the app name when running an alpha build so testers
         // can immediately identify they are on a pre-release version.
@@ -246,33 +246,33 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
         b.aboutStats.text = getString(R.string.settings_general_header).replaceFirstChar(Char::titlecase)
 
         b.fhsTitleRethink.setOnClickListener(this)
-        b.aboutSponsor.setOnClickListener(this)
+//        b.aboutSponsor.setOnClickListener(this)
         b.aboutSponsorAgain.setOnClickListener(this)
         b.aboutManageRpn.setOnClickListener(this)
-        b.aboutWebsite.setOnClickListener(this)
-        b.aboutTwitter.setOnClickListener(this)
-        b.aboutGithub.setOnClickListener(this)
-        b.aboutBlog.setOnClickListener(this)
-        b.aboutPrivacyPolicy.setOnClickListener(this)
-        b.aboutTermsOfService.setOnClickListener(this)
+//        b.aboutWebsite.setOnClickListener(this)
+//        b.aboutTwitter.setOnClickListener(this)
+//        b.aboutGithub.setOnClickListener(this)
+//        b.aboutBlog.setOnClickListener(this)
+//        b.aboutPrivacyPolicy.setOnClickListener(this)
+//        b.aboutTermsOfService.setOnClickListener(this)
         b.aboutLicense.setOnClickListener(this)
-        b.aboutMail.setOnClickListener(this)
-        b.aboutTelegram.setOnClickListener(this)
-        b.aboutReddit.setOnClickListener(this)
-        b.aboutMastodon.setOnClickListener(this)
-        b.aboutElement.setOnClickListener(this)
-        b.aboutFaq.setOnClickListener(this)
+//        b.aboutMail.setOnClickListener(this)
+//        b.aboutTelegram.setOnClickListener(this)
+//        b.aboutReddit.setOnClickListener(this)
+//        b.aboutMastodon.setOnClickListener(this)
+//        b.aboutElement.setOnClickListener(this)
+//        b.aboutFaq.setOnClickListener(this)
         b.mozillaImg.setOnClickListener(this)
         b.fossImg.setOnClickListener(this)
         b.flossFundsImg.setOnClickListener(this)
-        b.aboutAppUpdate.setOnClickListener(this)
+//        b.aboutAppUpdate.setOnClickListener(this)
         b.aboutAppInfo.setOnClickListener(this)
         b.aboutAppNotification.setOnClickListener(this)
         b.aboutVpnProfile.setOnClickListener(this)
-        b.aboutCrashLog.setOnClickListener(this)
+//        b.aboutCrashLog.setOnClickListener(this)
         b.aboutAppVersion.setOnClickListener(this)
-        b.aboutAppContributors.setOnClickListener(this)
-        b.aboutAppTranslate.setOnClickListener(this)
+//        b.aboutAppContributors.setOnClickListener(this)
+//        b.aboutAppTranslate.setOnClickListener(this)
         b.aboutStats.setOnClickListener(this)
         b.aboutProc.setOnClickListener(this)
         b.aboutStackTrace.setOnClickListener(this)
@@ -361,13 +361,13 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
     }
 
     private fun updateSponsorInfo() {
-        if (RpnProxyManager.isRpnEnabled()) {
-            b.aboutSponsor.visibility = View.GONE
-            b.aboutManageRpn.visibility = View.VISIBLE
-            b.sponsorInfoUsage.visibility = View.GONE
-            b.aboutCommunitySponsor.visibility = View.GONE
-            return
-        }
+//        if (RpnProxyManager.isRpnEnabled()) {
+//            b.aboutSponsor.visibility = View.GONE
+//            b.aboutManageRpn.visibility = View.VISIBLE
+//            b.sponsorInfoUsage.visibility = View.GONE
+//            b.aboutCommunitySponsor.visibility = View.GONE
+//            return
+//        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             // Seed immediately from a one-shot DB read so the sponsor CTA reflects the
@@ -384,24 +384,24 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
     }
 
     private suspend fun applySponsorState(isSponsored: Boolean) {
-        if (isSponsored) {
-            b.aboutSponsor.visibility = View.GONE
-            b.aboutManageRpn.visibility = View.GONE
-            b.sponsorInfoUsage.visibility = View.GONE
-            b.aboutCommunitySponsor.visibility = View.VISIBLE
-
-            val sponsorSince = sponsorRepository.getSponsorSince()
-            if (sponsorSince != null && sponsorSince > 0) {
-                val dateStr = Utilities.convertLongToTime(sponsorSince, TIME_FORMAT_4)
-                b.aboutSponsorSince.text = getString(R.string.sponsor_about_since, dateStr)
-            }
-        } else {
-            b.aboutSponsor.visibility = View.VISIBLE
-            b.aboutManageRpn.visibility = View.GONE
-            b.sponsorInfoUsage.visibility = View.VISIBLE
-            b.aboutCommunitySponsor.visibility = View.GONE
-            b.sponsorInfoUsage.text = getSponsorInfo()
-        }
+//        if (isSponsored) {
+//            b.aboutSponsor.visibility = View.GONE
+//            b.aboutManageRpn.visibility = View.GONE
+//            b.sponsorInfoUsage.visibility = View.GONE
+//            b.aboutCommunitySponsor.visibility = View.VISIBLE
+//
+//            val sponsorSince = sponsorRepository.getSponsorSince()
+//            if (sponsorSince != null && sponsorSince > 0) {
+//                val dateStr = Utilities.convertLongToTime(sponsorSince, TIME_FORMAT_4)
+//                b.aboutSponsorSince.text = getString(R.string.sponsor_about_since, dateStr)
+//            }
+//        } else {
+//            b.aboutSponsor.visibility = View.VISIBLE
+//            b.aboutManageRpn.visibility = View.GONE
+//            b.sponsorInfoUsage.visibility = View.VISIBLE
+//            b.aboutCommunitySponsor.visibility = View.GONE
+//            b.sponsorInfoUsage.text = getSponsorInfo()
+//        }
     }
 
     private fun openRpnDashboardScreen() {
@@ -454,42 +454,42 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
             b.fhsTitleRethink -> {
                 handleTitleClick()
             }
-            b.aboutTelegram -> {
-                openUrl(requireContext(), getString(R.string.about_telegram_link))
-            }
-            b.aboutBlog -> {
-                openUrl(requireContext(), getString(R.string.about_docs_link))
-            }
-            b.aboutFaq -> {
-                openUrl(requireContext(), getString(R.string.about_faq_link))
-            }
-            b.aboutGithub -> {
-                openUrl(requireContext(), getString(R.string.about_github_link))
-            }
-            b.aboutCrashLog -> {
-                if (isAtleastO()) {
-                    handleShowAppExitInfo()
-                } else {
-                    if (hasAnyLogsAvailable()) {
-                        promptCrashLogAction()
-                    } else {
-                        showNoLogDialog()
-                    }
-                }
-            }
-            b.aboutMail -> {
-                disableFrostTemporarily()
-                sendEmailIntent(requireContext())
-            }
-            b.aboutTwitter -> {
-                openUrl(requireContext(), getString(R.string.about_twitter_handle))
-            }
-            b.aboutWebsite -> {
-                openUrl(requireContext(), getString(R.string.about_website_link))
-            }
-            b.aboutSponsor -> {
-                sponsorProvider.openSponsor(requireContext())
-            }
+//            b.aboutTelegram -> {
+//                openUrl(requireContext(), getString(R.string.about_telegram_link))
+//            }
+//            b.aboutBlog -> {
+//                openUrl(requireContext(), getString(R.string.about_docs_link))
+//            }
+//            b.aboutFaq -> {
+//                openUrl(requireContext(), getString(R.string.about_faq_link))
+//            }
+//            b.aboutGithub -> {
+//                openUrl(requireContext(), getString(R.string.about_github_link))
+//            }
+//            b.aboutCrashLog -> {
+//                if (isAtleastO()) {
+//                    handleShowAppExitInfo()
+//                } else {
+//                    if (hasAnyLogsAvailable()) {
+//                        promptCrashLogAction()
+//                    } else {
+//                        showNoLogDialog()
+//                    }
+//                }
+//            }
+//            b.aboutMail -> {
+//                disableFrostTemporarily()
+//                sendEmailIntent(requireContext())
+//            }
+//            b.aboutTwitter -> {
+//                openUrl(requireContext(), getString(R.string.about_twitter_handle))
+//            }
+//            b.aboutWebsite -> {
+//                openUrl(requireContext(), getString(R.string.about_website_link))
+//            }
+//            b.aboutSponsor -> {
+//                sponsorProvider.openSponsor(requireContext())
+//            }
             b.aboutSponsorAgain -> {
                 sponsorProvider.openSponsor(requireContext())
             }
@@ -505,11 +505,11 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
             b.flossFundsImg -> {
                 openUrl(requireContext(), getString(R.string.about_floss_fund_link))
             }
-            b.aboutAppUpdate -> {
-                (requireContext() as HomeScreenActivity).checkForUpdate(
-                    AppUpdater.UserPresent.INTERACTIVE
-                )
-            }
+//            b.aboutAppUpdate -> {
+//                (requireContext() as HomeScreenActivity).checkForUpdate(
+//                    AppUpdater.UserPresent.INTERACTIVE
+//                )
+//            }
             b.aboutAppInfo -> {
                 openAppInfo(requireContext())
             }
@@ -519,30 +519,30 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
             b.aboutAppNotification -> {
                 openNotificationSettings()
             }
-            b.aboutAppContributors -> {
-                showContributors()
-            }
-            b.aboutAppTranslate -> {
-                openUrl(requireContext(), getString(R.string.about_translate_link))
-            }
-            b.aboutPrivacyPolicy -> {
-                openUrl(requireContext(), getString(R.string.about_privacy_policy_link))
-            }
-            b.aboutTermsOfService -> {
-                openUrl(requireContext(), getString(R.string.about_terms_link))
-            }
+//            b.aboutAppContributors -> {
+//                showContributors()
+//            }
+//            b.aboutAppTranslate -> {
+//                openUrl(requireContext(), getString(R.string.about_translate_link))
+//            }
+//            b.aboutPrivacyPolicy -> {
+//                openUrl(requireContext(), getString(R.string.about_privacy_policy_link))
+//            }
+//            b.aboutTermsOfService -> {
+//                openUrl(requireContext(), getString(R.string.about_terms_link))
+//            }
             b.aboutLicense -> {
                 openUrl(requireContext(), getString(R.string.about_license_link))
             }
-            b.aboutReddit -> {
-                openUrl(requireContext(), getString(R.string.about_reddit_handle))
-            }
-            b.aboutMastodon -> {
-                openUrl(requireContext(), getString(R.string.about_mastodom_handle))
-            }
-            b.aboutElement -> {
-                openUrl(requireContext(), getString(R.string.about_matrix_handle))
-            }
+//            b.aboutReddit -> {
+//                openUrl(requireContext(), getString(R.string.about_reddit_handle))
+//            }
+//            b.aboutMastodon -> {
+//                openUrl(requireContext(), getString(R.string.about_mastodom_handle))
+//            }
+//            b.aboutElement -> {
+//                openUrl(requireContext(), getString(R.string.about_matrix_handle))
+//            }
             b.aboutStats -> {
                 openStatsDialog()
             }
@@ -1842,13 +1842,13 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
     }
 
     private fun showBugReportProgressUi() {
-        b.progressLayout.visibility = View.VISIBLE
-        b.aboutCrashLog.visibility = View.GONE
+//        b.progressLayout.visibility = View.VISIBLE
+//        b.aboutCrashLog.visibility = View.GONE
     }
 
     private fun hideBugReportProgressUi() {
-        b.progressLayout.visibility = View.GONE
-        b.aboutCrashLog.visibility = View.VISIBLE
+//        b.progressLayout.visibility = View.GONE
+//        b.aboutCrashLog.visibility = View.VISIBLE
     }
 
     private fun onAppExitInfoSuccess() {
