@@ -83,6 +83,7 @@ class EventLogger(private val eventDao: EventDao) {
         userAction: Boolean = (source == EventSource.UI),
         details: String? = null
     ) {
+        return
         scope.launch {
             try {
                 val event = Event(
