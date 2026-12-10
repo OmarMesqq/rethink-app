@@ -79,73 +79,36 @@
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp">
 
-                    <com.google.android.material.radiobutton.MaterialRadioButton
-                        android:id="@+id/network_dns_rb"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="center"
-                        android:layout_toStartOf="@id/network_dns_info"
-                        android:enabled="true"
-                        android:minHeight="48dp"
-                        android:padding="10dp"
-                        android:text="@string/network_dns" />
-
-                    <androidx.appcompat.widget.AppCompatImageView
-                        android:id="@+id/network_dns_info"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_gravity="center"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_info_white_16" />
 
                 </RelativeLayout>
 
-                <com.google.android.material.radiobutton.MaterialRadioButton
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="3dp"
                     android:id="@+id/custom_dns_rb"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:drawableEnd="@drawable/ic_right_arrow_white"
-                    android:drawablePadding="10dp"
-                    android:enabled="true"
-                    android:minHeight="48dp"
-                    android:padding="10dp"
-                    android:text="@string/dc_custom_dns_radio" />
+                    android:orientation="vertical">
 
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:id="@+id/rethink_plus_dns_rb"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:drawableEnd="@drawable/ic_right_arrow_white"
-                    android:enabled="true"
-                    android:minHeight="48dp"
-                    android:padding="10dp"
-                    android:text="@string/dc_rethink_dns_radio" />
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/gen_settings_go_log_txt"
+                        style="@style/TextAppearance.Material3.BodyLarge.Emphasized"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="DNS Settings" />
 
-                <com.google.android.material.radiobutton.MaterialRadioButton
-                    android:id="@+id/smart_dns_rb"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:drawableEnd="@drawable/ic_right_arrow_white"
-                    android:enabled="true"
-                    android:minHeight="48dp"
-                    android:padding="10dp"
-                    android:text="@string/smart_dns" />
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/gen_settings_go_log_desc"
+                        style="@style/TextAppearance.Material3.BodyMedium"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingTop="3dp"
+                        android:text="Change DNS providers and protocols"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+                </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/query_card_view_top"
@@ -153,19 +116,16 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_marginEnd="10dp"
-                    android:gravity="center"
+                    android:paddingTop="10dp"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingBottom="5dp"
-                    android:weightSum="1">
+                    android:paddingBottom="5dp">
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/connected_status_title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
-                        android:layout_weight="0.5"
-                        android:alpha="0.5"
-                        android:fontFamily="sans-serif"
+                        android:layout_weight="1"
                         android:padding="5dp"
                         android:text="@string/configure_dns_connected_doh_status"
                         android:textColor="?attr/primaryTextColor"
@@ -175,15 +135,11 @@
                         android:id="@+id/connected_status_title_url"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="5dp"
-                        android:layout_weight="0.5"
-                        android:alpha="0.5"
-                        android:fontFamily="sans-serif"
+                        android:layout_weight="1"
                         android:gravity="end"
                         android:padding="5dp"
                         android:textColor="?attr/primaryTextColor"
                         android:textSize="@dimen/default_font_text_view" />
-
                 </LinearLayout>
 
             </LinearLayout>
