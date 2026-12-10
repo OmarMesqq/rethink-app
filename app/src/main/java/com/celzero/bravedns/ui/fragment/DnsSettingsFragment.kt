@@ -406,32 +406,32 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
     }
 
     private fun updateSelectedDns() {
-        if (isSmartDns()) {
-            b.smartDnsRb.isChecked = true
-            b.rethinkPlusDnsRb.isChecked = false
-            b.customDnsRb.isChecked = false
-            b.networkDnsRb.isChecked = false
-            b.smartDnsRb.isChecked = true
-        } else if (isSystemDns()) {
-            b.networkDnsRb.isChecked = true
-            b.rethinkPlusDnsRb.isChecked = false
-            b.customDnsRb.isChecked = false
-            b.smartDnsRb.isChecked = false
-            b.networkDnsRb.isChecked = true
-        } else if (isRethinkDns()) {
-            b.rethinkPlusDnsRb.isChecked = true
-            b.customDnsRb.isChecked = false
-            b.networkDnsRb.isChecked = false
-            b.smartDnsRb.isChecked = false
-            b.rethinkPlusDnsRb.isChecked = true
-        } else {
-            // connected to custom dns, update the dns details
-            b.customDnsRb.isChecked = true
-            b.rethinkPlusDnsRb.isChecked = false
-            b.networkDnsRb.isChecked = false
-            b.smartDnsRb.isChecked = false
-            b.customDnsRb.isChecked = true
-        }
+//        if (isSmartDns()) {
+//            b.smartDnsRb.isChecked = true
+//            b.rethinkPlusDnsRb.isChecked = false
+//            b.customDnsRb.isChecked = false
+//            b.networkDnsRb.isChecked = false
+//            b.smartDnsRb.isChecked = true
+//        } else if (isSystemDns()) {
+//            b.networkDnsRb.isChecked = true
+//            b.rethinkPlusDnsRb.isChecked = false
+//            b.customDnsRb.isChecked = false
+//            b.smartDnsRb.isChecked = false
+//            b.networkDnsRb.isChecked = true
+//        } else if (isRethinkDns()) {
+//            b.rethinkPlusDnsRb.isChecked = true
+//            b.customDnsRb.isChecked = false
+//            b.networkDnsRb.isChecked = false
+//            b.smartDnsRb.isChecked = false
+//            b.rethinkPlusDnsRb.isChecked = true
+//        } else {
+//            // connected to custom dns, update the dns details
+//            b.customDnsRb.isChecked = true
+//            b.rethinkPlusDnsRb.isChecked = false
+//            b.networkDnsRb.isChecked = false
+//            b.smartDnsRb.isChecked = false
+//            b.customDnsRb.isChecked = true
+//        }
     }
 
     private fun getConnectedDnsType(): String {
@@ -536,35 +536,35 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
             )
         }
 
-        b.rethinkPlusDnsRb.setOnCheckedChangeListener(null)
-        b.rethinkPlusDnsRb.setOnClickListener {
-            // rethink dns plus
-            invokeRethinkActivity(ConfigureRethinkBasicActivity.FragmentLoader.DB_LIST)
-        }
+//        b.rethinkPlusDnsRb.setOnCheckedChangeListener(null)
+//        b.rethinkPlusDnsRb.setOnClickListener {
+//            // rethink dns plus
+//            invokeRethinkActivity(ConfigureRethinkBasicActivity.FragmentLoader.DB_LIST)
+//        }
 
-        b.customDnsRb.setOnCheckedChangeListener(null)
+//        b.customDnsRb.setOnCheckedChangeListener(null)
         b.customDnsRb.setOnClickListener {
             // custom dns
             showCustomDns()
         }
 
-        b.networkDnsRb.setOnCheckedChangeListener(null)
-        b.networkDnsRb.setOnClickListener {
-            if (isSystemDns()) {
-                io {
-                    val sysDns = VpnController.getSystemDns()
-                    uiCtx { showSystemDnsDialog(sysDns) }
-                }
-                return@setOnClickListener
-            }
-            // network dns proxy
-            setNetworkDns()
-        }
+//        b.networkDnsRb.setOnCheckedChangeListener(null)
+//        b.networkDnsRb.setOnClickListener {
+//            if (isSystemDns()) {
+//                io {
+//                    val sysDns = VpnController.getSystemDns()
+//                    uiCtx { showSystemDnsDialog(sysDns) }
+//                }
+//                return@setOnClickListener
+//            }
+//            // network dns proxy
+//            setNetworkDns()
+//        }
 
-        b.smartDnsRb.setOnCheckedChangeListener(null)
-        b.smartDnsRb.setOnClickListener {
-            showSmartDnsList()
-        }
+//        b.smartDnsRb.setOnCheckedChangeListener(null)
+//        b.smartDnsRb.setOnClickListener {
+//            showSmartDnsList()
+//        }
 
         b.dcDownloaderRl.setOnClickListener {
             b.dcDownloaderSwitch.isChecked = !b.dcDownloaderSwitch.isChecked
@@ -647,12 +647,12 @@ class DnsSettingsFragment : Fragment(R.layout.fragment_dns_configure),
             b.dcSplitDnsSwitch.isChecked = !b.dcSplitDnsSwitch.isChecked
         }
 
-        b.networkDnsInfo.setOnClickListener {
-            io {
-                val sysDns = VpnController.getSystemDns()
-                uiCtx { showSystemDnsDialog(sysDns) }
-            }
-        }
+//        b.networkDnsInfo.setOnClickListener {
+//            io {
+//                val sysDns = VpnController.getSystemDns()
+//                uiCtx { showSystemDnsDialog(sysDns) }
+//            }
+//        }
 
         b.dcUndelegatedDomainsRl.setOnClickListener {
             b.dcUndelegatedDomainsSwitch.isChecked = !b.dcUndelegatedDomainsSwitch.isChecked
