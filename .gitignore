@@ -27,6 +27,7 @@ app/src/headless/assets
 /platforms
 /tools
 /.kotlin/sessions
+/.kotlin/errors
 app/google-services.json
 /app/release
 app/fdroidFull/release
