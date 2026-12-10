@@ -86,14 +86,14 @@ class DnsListActivity : BaseActivity(R.layout.activity_other_dns_list) {
     }
 
     private fun setupClickListeners() {
-        b.cardDnscrypt.setOnClickListener {
-            startActivity(
-                ConfigureOtherDnsActivity.getIntent(
-                    this,
-                    ConfigureOtherDnsActivity.DnsScreen.DNS_CRYPT.index
-                )
-            )
-        }
+//        b.cardDnscrypt.setOnClickListener {
+//            startActivity(
+//                ConfigureOtherDnsActivity.getIntent(
+//                    this,
+//                    ConfigureOtherDnsActivity.DnsScreen.DNS_CRYPT.index
+//                )
+//            )
+//        }
 
         b.cardDnsproxy.setOnClickListener {
             startActivity(
@@ -113,25 +113,25 @@ class DnsListActivity : BaseActivity(R.layout.activity_other_dns_list) {
             )
         }
 
-        b.cardDot.setOnClickListener {
-            startActivity(
-                ConfigureOtherDnsActivity.getIntent(
-                    this,
-                    ConfigureOtherDnsActivity.DnsScreen.DOT.index
-                )
-            )
-        }
+//        b.cardDot.setOnClickListener {
+//            startActivity(
+//                ConfigureOtherDnsActivity.getIntent(
+//                    this,
+//                    ConfigureOtherDnsActivity.DnsScreen.DOT.index
+//                )
+//            )
+//        }
 
-        b.cardOdoh.setOnClickListener {
-            startActivity(
-                ConfigureOtherDnsActivity.getIntent(
-                    this,
-                    ConfigureOtherDnsActivity.DnsScreen.ODOH.index
-                )
-            )
-        }
-
-        b.cardRethinkDns.setOnClickListener { invokeRethinkActivity() }
+//        b.cardOdoh.setOnClickListener {
+//            startActivity(
+//                ConfigureOtherDnsActivity.getIntent(
+//                    this,
+//                    ConfigureOtherDnsActivity.DnsScreen.ODOH.index
+//                )
+//            )
+//        }
+//
+//        b.cardRethinkDns.setOnClickListener { invokeRethinkActivity() }
     }
 
     private fun invokeRethinkActivity() {
@@ -152,22 +152,22 @@ class DnsListActivity : BaseActivity(R.layout.activity_other_dns_list) {
     private fun resetUi() {
         b.cardDoh.strokeWidth = 0
         b.cardDnsproxy.strokeWidth = 0
-        b.cardDnscrypt.strokeWidth = 0
-        b.cardDot.strokeWidth = 0
-        b.cardOdoh.strokeWidth = 0
-        b.cardRethinkDns.strokeWidth = 0
+//        b.cardDnscrypt.strokeWidth = 0
+//        b.cardDot.strokeWidth = 0
+//        b.cardOdoh.strokeWidth = 0
+//        b.cardRethinkDns.strokeWidth = 0
         b.initialDoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
         b.abbrDoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
         b.initialDnsproxy.setTextColor(fetchColor(this, R.attr.primaryTextColor))
         b.abbrDnsproxy.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.initialDnscrypt.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.abbrDnscrypt.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.initialDot.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.abbrDot.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.initialOdoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.abbrOdoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.initialRethinkDns.setTextColor(fetchColor(this, R.attr.primaryTextColor))
-        b.abbrRethinkDns.setTextColor(fetchColor(this, R.attr.primaryTextColor))
+//        b.initialDnscrypt.setTextColor(fetchColor(this, R.attr.primaryTextColor))
+//        b.abbrDnscrypt.setTextColor(fetchColor(this, R.attr.primaryTextColor))
+//        b.initialDot.setTextColor(fetchColor(this, R.attr.primaryTextColor))
+//        b.abbrDot.setTextColor(fetchColor(this, R.attr.primaryTextColor))
+//        b.initialOdoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
+//        b.abbrOdoh.setTextColor(fetchColor(this, R.attr.primaryTextColor))
+//        b.initialRethinkDns.setTextColor(fetchColor(this, R.attr.primaryTextColor))
+//        b.abbrRethinkDns.setTextColor(fetchColor(this, R.attr.primaryTextColor))
     }
 
     private fun updateSelectedStatus() {
@@ -222,30 +222,30 @@ class DnsListActivity : BaseActivity(R.layout.activity_other_dns_list) {
                 b.initialDnsproxy.setTextColor(textColor)
                 b.abbrDnsproxy.setTextColor(textColor)
             }
-            AppConfig.DnsType.DNSCRYPT -> {
-                b.cardDnscrypt.strokeColor = strokeColor
-                b.cardDnscrypt.strokeWidth = 2
-                b.initialDnscrypt.setTextColor(textColor)
-                b.abbrDnscrypt.setTextColor(textColor)
-            }
-            AppConfig.DnsType.DOT -> {
-                b.cardDot.strokeColor = strokeColor
-                b.cardDot.strokeWidth = 2
-                b.initialDot.setTextColor(textColor)
-                b.abbrDot.setTextColor(textColor)
-            }
-            AppConfig.DnsType.ODOH -> {
-                b.cardOdoh.strokeColor = strokeColor
-                b.cardOdoh.strokeWidth = 2
-                b.initialOdoh.setTextColor(textColor)
-                b.abbrOdoh.setTextColor(textColor)
-            }
-            AppConfig.DnsType.RETHINK_REMOTE -> {
-                b.cardRethinkDns.strokeColor = strokeColor
-                b.cardRethinkDns.strokeWidth = 2
-                b.initialRethinkDns.setTextColor(textColor)
-                b.abbrRethinkDns.setTextColor(textColor)
-            }
+//            AppConfig.DnsType.DNSCRYPT -> {
+//                b.cardDnscrypt.strokeColor = strokeColor
+//                b.cardDnscrypt.strokeWidth = 2
+//                b.initialDnscrypt.setTextColor(textColor)
+//                b.abbrDnscrypt.setTextColor(textColor)
+//            }
+//            AppConfig.DnsType.DOT -> {
+//                b.cardDot.strokeColor = strokeColor
+//                b.cardDot.strokeWidth = 2
+//                b.initialDot.setTextColor(textColor)
+//                b.abbrDot.setTextColor(textColor)
+//            }
+//            AppConfig.DnsType.ODOH -> {
+//                b.cardOdoh.strokeColor = strokeColor
+//                b.cardOdoh.strokeWidth = 2
+//                b.initialOdoh.setTextColor(textColor)
+//                b.abbrOdoh.setTextColor(textColor)
+//            }
+//            AppConfig.DnsType.RETHINK_REMOTE -> {
+//                b.cardRethinkDns.strokeColor = strokeColor
+//                b.cardRethinkDns.strokeWidth = 2
+//                b.initialRethinkDns.setTextColor(textColor)
+//                b.abbrRethinkDns.setTextColor(textColor)
+//            }
             else -> {
                 // no-op
             }
