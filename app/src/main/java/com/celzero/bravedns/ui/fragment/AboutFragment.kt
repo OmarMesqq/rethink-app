@@ -247,24 +247,24 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
 
         b.fhsTitleRethink.setOnClickListener(this)
 //        b.aboutSponsor.setOnClickListener(this)
-        b.aboutSponsorAgain.setOnClickListener(this)
-        b.aboutManageRpn.setOnClickListener(this)
+//        b.aboutSponsorAgain.setOnClickListener(this)
+//        b.aboutManageRpn.setOnClickListener(this)
 //        b.aboutWebsite.setOnClickListener(this)
 //        b.aboutTwitter.setOnClickListener(this)
 //        b.aboutGithub.setOnClickListener(this)
 //        b.aboutBlog.setOnClickListener(this)
 //        b.aboutPrivacyPolicy.setOnClickListener(this)
 //        b.aboutTermsOfService.setOnClickListener(this)
-        b.aboutLicense.setOnClickListener(this)
+//        b.aboutLicense.setOnClickListener(this)
 //        b.aboutMail.setOnClickListener(this)
 //        b.aboutTelegram.setOnClickListener(this)
 //        b.aboutReddit.setOnClickListener(this)
 //        b.aboutMastodon.setOnClickListener(this)
 //        b.aboutElement.setOnClickListener(this)
 //        b.aboutFaq.setOnClickListener(this)
-        b.mozillaImg.setOnClickListener(this)
-        b.fossImg.setOnClickListener(this)
-        b.flossFundsImg.setOnClickListener(this)
+//        b.mozillaImg.setOnClickListener(this)
+//        b.fossImg.setOnClickListener(this)
+//        b.flossFundsImg.setOnClickListener(this)
 //        b.aboutAppUpdate.setOnClickListener(this)
         b.aboutAppInfo.setOnClickListener(this)
         b.aboutAppNotification.setOnClickListener(this)
@@ -490,21 +490,21 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
 //            b.aboutSponsor -> {
 //                sponsorProvider.openSponsor(requireContext())
 //            }
-            b.aboutSponsorAgain -> {
-                sponsorProvider.openSponsor(requireContext())
-            }
-            b.aboutManageRpn -> {
-                openRpnDashboardScreen()
-            }
-            b.mozillaImg -> {
-                // no-link, no action
-            }
-            b.fossImg -> {
-                openUrl(requireContext(), getString(R.string.about_foss_link))
-            }
-            b.flossFundsImg -> {
-                openUrl(requireContext(), getString(R.string.about_floss_fund_link))
-            }
+//            b.aboutSponsorAgain -> {
+//                sponsorProvider.openSponsor(requireContext())
+//            }
+//            b.aboutManageRpn -> {
+//                openRpnDashboardScreen()
+//            }
+//            b.mozillaImg -> {
+//                // no-link, no action
+//            }
+//            b.fossImg -> {
+//                openUrl(requireContext(), getString(R.string.about_foss_link))
+//            }
+//            b.flossFundsImg -> {
+//                openUrl(requireContext(), getString(R.string.about_floss_fund_link))
+//            }
 //            b.aboutAppUpdate -> {
 //                (requireContext() as HomeScreenActivity).checkForUpdate(
 //                    AppUpdater.UserPresent.INTERACTIVE
@@ -531,9 +531,9 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener, K
 //            b.aboutTermsOfService -> {
 //                openUrl(requireContext(), getString(R.string.about_terms_link))
 //            }
-            b.aboutLicense -> {
-                openUrl(requireContext(), getString(R.string.about_license_link))
-            }
+//            b.aboutLicense -> {
+//                openUrl(requireContext(), getString(R.string.about_license_link))
+//            }
 //            b.aboutReddit -> {
 //                openUrl(requireContext(), getString(R.string.about_reddit_handle))
 //            }
