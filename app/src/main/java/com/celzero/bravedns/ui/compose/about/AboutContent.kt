@@ -48,28 +48,28 @@ fun AboutContent(b: AboutState) {
             .safeDrawingPadding()
             .testTag("about"), contentPadding = PaddingValues(bottom = homeNavigationClearance(60.dp))) {
             item { AboutHeader(b) }
-            item { AboutIntroduction(b) }
-            item { AboutQuickActions(b) }
-            item { AboutSection(R.string.about_app, groupTop = 10.dp) }
-            item { AboutRow(b.aboutAppUpdate) }
-            item { AboutRow(b.aboutAppContributors) }
-            item { AboutRow(b.aboutAppTranslate) }
-            item { Spacer(Modifier.height(15.dp)) }
-            item { AboutSection(R.string.about_web) }
-            item { AboutRow(b.aboutWebsite) }
-            item { AboutRow(b.aboutGithub) }
-            item { AboutRow(b.aboutFaq) }
-            item { AboutRow(b.aboutBlog) }
-            item { AboutRow(b.aboutPrivacyPolicy) }
-            item { AboutRow(b.aboutTermsOfService) }
-            item { Spacer(Modifier.height(16.dp)) }
-            item { AboutSection(R.string.about_connect) }
-            item { AboutRow(b.aboutTwitter) }
-            item { AboutRow(b.aboutMail) }
-            item { AboutRow(b.aboutReddit) }
-            item { AboutRow(b.aboutElement) }
-            item { AboutRow(b.aboutMastodon) }
-            item { Spacer(Modifier.height(16.dp)) }
+//            item { AboutIntroduction(b) }
+//            item { AboutQuickActions(b) }
+//            item { AboutSection(R.string.about_app, groupTop = 10.dp) }
+//            item { AboutRow(b.aboutAppUpdate) }
+//            item { AboutRow(b.aboutAppContributors) }
+//            item { AboutRow(b.aboutAppTranslate) }
+//            item { Spacer(Modifier.height(15.dp)) }
+//            item { AboutSection(R.string.about_web) }
+//            item { AboutRow(b.aboutWebsite) }
+//            item { AboutRow(b.aboutGithub) }
+//            item { AboutRow(b.aboutFaq) }
+//            item { AboutRow(b.aboutBlog) }
+//            item { AboutRow(b.aboutPrivacyPolicy) }
+//            item { AboutRow(b.aboutTermsOfService) }
+//            item { Spacer(Modifier.height(16.dp)) }
+//            item { AboutSection(R.string.about_connect) }
+//            item { AboutRow(b.aboutTwitter) }
+//            item { AboutRow(b.aboutMail) }
+//            item { AboutRow(b.aboutReddit) }
+//            item { AboutRow(b.aboutElement) }
+//            item { AboutRow(b.aboutMastodon) }
+//            item { Spacer(Modifier.height(16.dp)) }
             item { AboutSection(R.string.about_settings) }
             item { AboutRow(b.aboutAppInfo) }
             item { AboutRow(b.aboutVpnProfile) }
@@ -218,15 +218,15 @@ private fun AboutRow(node: WgControlState, startMargin: Dp = 16.dp, iconGap: Dp 
 private fun AboutFooter(b: AboutState) {
     Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, themeColor(R.attr.colorSurfaceContainer).copy(alpha = .55f), Color.Transparent)))
         .padding(top = 36.dp, bottom = 64.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(stringResource(R.string.about_mozilla), Modifier.padding(horizontal = 24.dp).alpha(.6f),
-            style = utilityTextStyle(size = utilityDimensionSp(LocalContext.current, R.dimen.small_font_text_view), lineExtraDp = 3f),
-            color = themeColor(R.attr.primaryLightColorText), textAlign = TextAlign.Center)
-        Row(Modifier.padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            listOf(b.mozillaImg, b.fossImg, b.flossFundsImg).forEach { node ->
-                Image(painterResource(requireNotNull(node.imageResource)), stringResource(R.string.about_mozilla),
-                    Modifier.size(80.dp, 24.dp).alpha(.75f).clickable { node.performClick() })
-            }
-        }
+//        Text(stringResource(R.string.about_mozilla), Modifier.padding(horizontal = 24.dp).alpha(.6f),
+//            style = utilityTextStyle(size = utilityDimensionSp(LocalContext.current, R.dimen.small_font_text_view), lineExtraDp = 3f),
+//            color = themeColor(R.attr.primaryLightColorText), textAlign = TextAlign.Center)
+//        Row(Modifier.padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+//            listOf(b.mozillaImg, b.fossImg, b.flossFundsImg).forEach { node ->
+//                Image(painterResource(requireNotNull(node.imageResource)), stringResource(R.string.about_mozilla),
+//                    Modifier.size(80.dp, 24.dp).alpha(.75f).clickable { node.performClick() })
+//            }
+//        }
         SelectionContainer {
             Text(b.aboutAppVersion.text.toString(), Modifier.fillMaxWidth().padding(top = 28.dp, start = 16.dp, end = 16.dp).alpha(.75f),
                 color = themeColor(R.attr.primaryLightColorText),
