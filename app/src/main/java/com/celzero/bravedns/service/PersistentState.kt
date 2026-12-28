@@ -554,7 +554,7 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
     var biometricAuthTime by longPref("biometric_auth_time").withDefault<Long>(INIT_TIME_MS)
 
     // go logger level, default 3 -> info
-    var goLoggerLevel by longPref("go_logger_level").withDefault<Long>(3)
+    var goLoggerLevel by longPref("go_logger_level").withDefault<Long>(7)
 
     // log lifespan, default 7 days
     var logLifespan by longPref("log_lifespan").withDefault<Long>(LogLifespan.TWELVE_HOURS.id)
