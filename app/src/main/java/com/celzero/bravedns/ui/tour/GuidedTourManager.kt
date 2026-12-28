@@ -77,14 +77,14 @@ object GuidedTourManager {
             tooltipSide    = TooltipSide.BELOW,
             spotlightShape = SpotlightShape.ROUNDED_RECT,
         ),
-        TourStep(
-            targetViewId   = R.id.rethinkPlus,
-            titleRes       = R.string.rpn_title,
-            descRes        = R.string.tour_step_rpn_desc,
-            tooltipSide    = TooltipSide.ABOVE,
-            spotlightShape = SpotlightShape.CIRCLE,
-            isPremium      = true,
-        ),
+//        TourStep(
+//            targetViewId   = R.id.rethinkPlus,
+//            titleRes       = R.string.rpn_title,
+//            descRes        = R.string.tour_step_rpn_desc,
+//            tooltipSide    = TooltipSide.ABOVE,
+//            spotlightShape = SpotlightShape.CIRCLE,
+//            isPremium      = true,
+//        ),
     )
 
     /**

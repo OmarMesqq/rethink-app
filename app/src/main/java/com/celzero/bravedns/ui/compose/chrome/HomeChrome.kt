@@ -47,7 +47,7 @@ internal data class RootNavigationItem(val id: Int, val icon: Int, val label: In
 internal val rootNavigationItems = listOf(
     RootNavigationItem(R.id.homeScreenFragment, R.drawable.ic_home_black_24dp, R.string.txt_home),
     RootNavigationItem(R.id.summaryStatisticsFragment, R.drawable.ic_statistics, R.string.title_statistics),
-    RootNavigationItem(R.id.rethinkPlus, R.drawable.ic_rethink_plus_sparkle, R.string.rpn_title),
+//    RootNavigationItem(R.id.rethinkPlus, R.drawable.ic_rethink_plus_sparkle, R.string.rpn_title),
     RootNavigationItem(R.id.configureFragment, R.drawable.ic_settings, R.string.lbl_configure),
     RootNavigationItem(R.id.aboutFragment, R.drawable.ic_about, R.string.title_about),
 )
