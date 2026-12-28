@@ -52,10 +52,10 @@ fun DnsSettingsScreen(b: DnsSettingsState, onRestore: () -> Unit, onCopySystemDn
                 }
             }
             SettingsCard(Modifier.padding(4.dp), contentPadding = 10.dp, cornerRadius = 8.dp) {
-                DnsChoice(b.networkDnsRb, R.string.network_dns, "network", b.networkDnsInfo.onClick)
+//                DnsChoice(b.networkDnsRb, R.string.network_dns, "network", b.networkDnsInfo.onClick)
                 DnsChoice(b.customDnsRb, R.string.dc_custom_dns_radio, "custom")
-                DnsChoice(b.rethinkPlusDnsRb, R.string.dc_rethink_dns_radio, "rethink")
-                DnsChoice(b.smartDnsRb, R.string.smart_dns, "smart")
+//                DnsChoice(b.rethinkPlusDnsRb, R.string.dc_rethink_dns_radio, "rethink")
+//                DnsChoice(b.smartDnsRb, R.string.smart_dns, "smart")
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp).alpha(.5f)) {
                     Text(b.connectedStatusTitle.text, Modifier.weight(1f).padding(5.dp), fontSize = 14.sp, color = themeColor(R.attr.primaryTextColor))
                     Text(b.connectedStatusTitleUrl.text, Modifier.weight(1f).padding(5.dp), textAlign = TextAlign.End, fontSize = 14.sp, color = themeColor(R.attr.primaryTextColor))
